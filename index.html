@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Remedies - Animal Health Care Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Primary Brand Colors - Natural/Healthcare Theme */
+            --primary-green: #2D8659;
+            --dark-green: #1B5E3F;
+            --light-green: #E8F5F0;
+            --accent-green: #3CA76F;
+            
+            /* Secondary Colors */
+            --secondary-blue: #2C5F8D;
+            --warm-orange: #E67E22;
+            --gold: #D4AF37;
+            
+            /* Neutral Colors */
+            --white: #FFFFFF;
+            --off-white: #F9FAFB;
+            --light-gray: #F4F6F8;
+            --medium-gray: #D1D5DB;
+            --text-gray: #4B5563;
+            --dark-gray: #1F2937;
+            
+            /* Gradients */
+            --gradient-green: linear-gradient(135deg, #2D8659 0%, #3CA76F 100%);
+            --gradient-overlay: linear-gradient(135deg, rgba(45, 134, 89, 0.9) 0%, rgba(60, 167, 111, 0.9) 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 0.5rem 2rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-left {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--gradient-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--dark-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-green);
+            border-bottom-color: var(--primary-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(45, 134, 89, 0.95) 0%, rgba(60, 167, 111, 0.95) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232D8659" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 2rem 120px;
+            margin-top: 110px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .cta-button {
+            background: var(--warm-orange);
+            color: var(--white);
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0 0.5rem;
+        }
+
+        .cta-button:hover {
+            background: #D35400;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 126, 34, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--white);
+            color: var(--primary-green);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: var(--white);
+            padding: 60px 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            margin: -40px auto 0;
+            max-width: 1100px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        /* About Section */
+        .about {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 2rem;
+        }
+
+        .about h2 {
+            font-size: 2.8rem;
+            color: var(--dark-green);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--primary-green);
+            font-weight: 600;
+            margin-bottom: 3rem;
+        }
+
+        .about-content {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-gray);
+            text-align: justify;
+            margin-bottom: 2rem;
+        }
+
+        /* Solutions Grid */
+        .solutions {
+            background: var(--light-gray);
+            padding: 100px 2rem;
+        }
+
+        .solutions h2 {
+            font-size: 2.8rem;
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .solutions-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .solution-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(45, 134, 89, 0.15);
+        }
+
+        .solution-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .solution-card h3 {
+            color: var(--dark-green);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .solution-card p {
+            color: var(--text-gray);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            max-width: 1200px;
+            margin: 100px auto;
+            padding: 0 2rem;
+        }
+
+        .why-choose h2 {
+            font-size: 2.8rem;
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--light-green);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: var(--white);
+            box-shadow: 0 8px 25px rgba(45, 134, 89, 0.12);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.2rem;
+            box-shadow: 0 4px 15px rgba(45, 134, 89, 0.15);
+        }
+
+        .feature-card h3 {
+            color: var(--dark-green);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Innovation Center Section */
+        .innovation {
+            background: var(--gradient-green);
+            color: var(--white);
+            padding: 100px 2rem;
+            text-align: center;
+        }
+
+        .innovation-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .innovation h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .innovation p {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--off-white);
+            padding: 100px 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            color: var(--dark-green);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 80px 2rem 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0.7;
+        }
+
+        /* Expert Support Badge */
+        .expert-badge {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: var(--warm-orange);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.4);
+            z-index: 999;
+            animation: pulse 2s infinite;
+            font-size: 0.95rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .about h2,
+            .solutions h2,
+            .why-choose h2,
+            .innovation h2 {
+                font-size: 2rem;
+            }
+
+            .solutions-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Trust Indicators */
+        .trust-bar {
+            background: var(--light-green);
+            padding: 2rem;
+            text-align: center;
+            border-left: 4px solid var(--primary-green);
+            margin: 2rem 0;
+            border-radius: 8px;
+        }
+
+        .trust-bar strong {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <span>📞 Expert Veterinary Support</span>
+                <span>🌍 Serving 30+ Countries</span>
+            </div>
+            <div>
+                <span>✉️ info@naturalremedies.com</span>
+            </div>
+        </div>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🌿</div>
+                <a href="#" class="logo-text">Natural Remedies</a>
+            </div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#innovation">Innovation</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-tagline">Leading Innovations In Animal Nutrition And Healthcare</div>
+            <h1>Your Trusted Partner In Holistic Animal Health</h1>
+            <p>At Natural Remedies, we focus on innovating and developing natural solutions for veterinarians and livestock producers that facilitate profitable farming practices.</p>
+            <div style="margin-top: 2rem;">
+                <a href="#contact" class="cta-button">Get Expert Consultation</a>
+                <a href="#solutions" class="cta-button secondary">Explore Solutions</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Years of Legacy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Countries Worldwide</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">#1</div>
+                <div class="stat-label">Veterinary Herbal Brand</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">World-Class</div>
+                <div class="stat-label">R&D Centre</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2>Excellence In Animal Healthcare</h2>
+        <p class="section-subtitle">Built on Three Decades of Ayurvedic Innovation</p>
+        
+        <p class="about-content">
+            Natural Remedies is a global animal health company dedicated to supporting our customers and veterinary fraternity. Building over 3 decades of experience, we deliver quality herbal solutions for animal health, complemented by human health products. At Natural Remedies, we believe in delivering the best solutions for animals that are scientifically validated, effective, safe and of consistent quality batch after batch.
+        </p>
+
+        <div class="trust-bar">
+            <strong>India's No. 1 Veterinary Herbal Healthcare Brand</strong> – Trusted by veterinarians and livestock producers worldwide
+        </div>
+
+        <p class="about-content">
+            With our foundation in the Indian system of medicine – Ayurveda – and deep knowledge of herbs, we strive to develop innovative solutions while enhancing our current portfolio. Our commitment to research and development ensures that every product meets the highest standards of efficacy and safety.
+        </p>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <h2>Comprehensive Animal Health Solutions</h2>
+        <div class="solutions-grid">
+            <div class="solution-card">
+                <div class="solution-icon">🐄</div>
+                <h3>Livestock Health</h3>
+                <p>Scientifically validated herbal solutions for cattle, buffalo, and dairy animals. Enhance productivity and profitability with our proven formulations.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🐔</div>
+                <h3>Poultry Care</h3>
+                <p>Natural alternatives for poultry health management. Improve growth, immunity, and overall flock performance with safe, effective solutions.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🐷</div>
+                <h3>Swine Solutions</h3>
+                <p>Specialized herbal products for pig farming. Support digestive health, growth optimization, and disease prevention naturally.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🐴</div>
+                <h3>Equine Health</h3>
+                <p>Premium natural remedies for horses. From performance enhancement to recovery support, our products deliver consistent results.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🐕</div>
+                <h3>Companion Animals</h3>
+                <p>Gentle, effective herbal solutions for pets. Support the health and wellbeing of dogs and cats with our veterinary-approved products.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">🌾</div>
+                <h3>Nutrition Solutions</h3>
+                <p>Advanced animal nutrition products. Enhance feed efficiency, improve immunity, and maximize farming profitability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <h2>Why Veterinarians Trust Natural Remedies</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔬</div>
+                <h3>Scientific Validation</h3>
+                <p>Every product undergoes rigorous testing and clinical trials to ensure efficacy and safety.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>100% Natural</h3>
+                <p>Ayurveda-based formulations using premium herbs and natural ingredients with no harmful chemicals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Consistent Quality</h3>
+                <p>World-class manufacturing processes ensure batch-to-batch consistency you can rely on.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Proven Results</h3>
+                <p>Trusted by thousands of veterinarians and farmers across 30+ countries for three decades.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Expert Support</h3>
+                <p>Dedicated technical team providing consultation and support for optimal product usage.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Global Standards</h3>
+                <p>International quality certifications and compliance with global veterinary health regulations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation Center Section -->
+    <section class="innovation" id="innovation">
+        <div class="innovation-content">
+            <h2>Natural Remedies Innovation Centre</h2>
+            <p>
+                With our foundation on the Indian system of medicine – Ayurveda – and knowledge of herbs, we strive to develop innovative solutions while enhancing our current portfolio. Our Innovation Centre is the ideal platform for encouraging our team to bring out innovative solutions that are effective, safe and promote health in animals.
+            </p>
+            <p>
+                Working for a better tomorrow through continuous research, development, and commitment to excellence in animal healthcare.
+            </p>
+            <a href="#contact" class="cta-button">Learn More About Our Research</a>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Partner With India's Leading Veterinary Healthcare Brand</h2>
+        <p>Join thousands of veterinarians and livestock producers who trust Natural Remedies for superior animal health solutions.</p>
+        <a href="#" class="cta-button">Request Consultation</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Natural Remedies</h3>
+                <p>A global leader in animal health, dedicated to developing natural, scientifically validated solutions for veterinary care and livestock production.</p>
+                <p style="margin-top: 1rem;"><strong>30+ Years of Excellence</strong></p>
+            </div>
+            <div class="footer-section">
+                <h3>Our Solutions</h3>
+                <ul>
+                    <li><a href="#">Livestock Health</a></li>
+                    <li><a href="#">Poultry Care</a></li>
+                    <li><a href="#">Swine Solutions</a></li>
+                    <li><a href="#">Equine Health</a></li>
+                    <li><a href="#">Companion Animals</a></li>
+                    <li><a href="#">Nutrition Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Innovation Centre</a></li>
+                    <li><a href="#">Research & Development</a></li>
+                    <li><a href="#">Quality Assurance</a></li>
+                    <li><a href="#">News & Events</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul>
+                    <li>📧 info@naturalremedies.com</li>
+                    <li>📞 +91 XXX XXX XXXX</li>
+                    <li>🌍 Presence in 30+ Countries</li>
+                    <li>🏭 World-Class Manufacturing</li>
+                </ul>
+                <p style="margin-top: 1.5rem; font-weight: 600;">India's #1 Veterinary Herbal Healthcare Brand</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Natural Remedies. All rights reserved. | Animal Health Care Solutions | Ayurvedic Innovation</p>
+        </div>
+    </footer>
+
+    <!-- Expert Support Badge -->
+    <div class="expert-badge">
+        💬 Veterinary Expert Available
+    </div>
+
+    <!-- ThynkBot Widget -->
+    <script src="https://thynkbot.thynkwise.co.in/embed.js" data-bot-id="05340988-fa21-4dec-8d54-3d5f68299661"></script>
+
+</body>
+</html>
